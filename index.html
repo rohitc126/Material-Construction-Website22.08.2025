@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SG Infra Solutions Pvt Ltd - Premium Construction Materials Manufacturer & Supplier
+    </title>
+    <meta name="description" content="Leading manufacturer & supplier of construction materials - cement, concrete, aggregates, and specialty building materials. Quality products with technical support." />
+    <meta name="author" content="Your Company Name" />
+    <!-- Stylesheets -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+   <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const grid = document.querySelector(".product-grid");
+  const prevBtn = document.querySelector(".latest-products-prev");
+  const nextBtn = document.querySelector(".latest-products-next");
+
+  const originalCards = Array.from(grid.children);
+  const totalCards = originalCards.length;
+  const cardsPerView = window.innerWidth < 640 ? 1 : window.innerWidth < 1024 ? 2 : 4;
+  let currentIndex = 0;
+  let autoSwitchInterval;
+
+  // Clone first few cards for looping
+  for (let i = 0; i < cardsPerView; i++) {
+    const clone = originalCards[i].cloneNode(true);
+    grid.appendChild(clone);
+  }
+
+function updateGridPosition(animate = true) {
+  const cardWidth = originalCards[0].offsetWidth + parseFloat(getComputedStyle(grid).gap || "0");
+  const offset = currentIndex * cardWidth;
+  grid.style.transition = animate ? "transform 0.4s ease" : "none";
+  grid.style.transform = `translateX(-${offset}px)`;
+
+  // Remove zoom from all cards
+  grid.querySelectorAll(".product-card").forEach(card => {
+    card.classList.remove("centered");
+  });
+
+  // Highlight the center card (2nd in view)
+  const centerIndex = currentIndex + Math.floor(cardsPerView / 3);
+  const centerCard = grid.children[centerIndex];
+  if (centerCard) {
+    centerCard.classList.add("centered");
+  }
+}
+grid.querySelectorAll(".product-card").forEach((card, index) => {
+  card.addEventListener("click", () => {
+    currentIndex = index;
+    updateGridPosition();
+    resetAutoSwitch();
+  });
+});
+  function autoSwitch() {
+    autoSwitchInterval = setInterval(() => {
+      currentIndex++;
+      updateGridPosition();
+
+      if (currentIndex >= totalCards) {
+        setTimeout(() => {
+          grid.style.transition = "none";
+          currentIndex = 0;
+          updateGridPosition(false);
+        }, 400);
+      }
+    }, 4000);
+  }
+
+  function resetAutoSwitch() {
+    clearInterval(autoSwitchInterval);
+    autoSwitch();
+  }
+
+  prevBtn.addEventListener("click", () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateGridPosition();
+      resetAutoSwitch();
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex++;
+    updateGridPosition();
+    resetAutoSwitch();
+
+    if (currentIndex >= totalCards) {
+      setTimeout(() => {
+        grid.style.transition = "none";
+        currentIndex = 0;
+        updateGridPosition(false);
+      }, 400);
+    }
+  });
+
+  updateGridPosition();
+  autoSwitch();
+
+  window.addEventListener("resize", () => {
+    currentIndex = 0;
+    updateGridPosition(false);
+    resetAutoSwitch();
+  });
+});
+</script>
+</head>
+<body style="background-color: var(--bg-color); color: var(--text-color)">
+    <!-- Header / Nav -->
+    <header style="background-color: var(--header-bg)" class="shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3">
+          <div style="background-color: var(--primary-color)" class="w-12 h-12 rounded-md flex items-center justify-center text-white font-bold">SGIS</div>
+          <div>
+            <div class="text-lg font-semibold">SG Infra Solutions Pvt Ltd</div>
+            <div class="text-xs text-gray-500">Corporate Treasures • Responsible Measures</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex gap-6 items-center text-sm">
+          <a href="#products" class="hover:text-teal-600">Products</a>
+          <a href="#manufacturing" class="hover:text-teal-600">Manufacturing</a>
+          <a href="#quality" class="hover:text-teal-600 text-teal-500">Quality</a>
+          <a href="#gallery" class="hover:text-teal-600">Gallery</a>
+          <a href="#contact" class="hover:text-teal-600">Contact</a>
+          <a href="#contact" style="background-color: var(--primary-color)" class="text-white px-4 py-2 rounded-md shadow-sm text-sm">Get Quote</a>
+        </nav>
+
+        <div class="md:hidden">
+          <button id="menuBtn" class="p-2 rounded-md hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden bg-white border-b hidden">
+        <div class="px-4 py-3 flex flex-col gap-2">
+            <a href="#products" class="py-2">Products</a> <a href="#manufacturing" class="py-2">
+                Manufacturing</a> <a href="#quality" class="py-2">Quality</a> <a href="#gallery"
+                    class="py-2">Gallery</a> <a href="#contact" class="py-2">Contact</a> <a href="#contact"
+                        style="background-color: var(--primary-color)" class="py-2 text-white text-center rounded">
+                        Get Quote</a>
+        </div>
+    </div>
+    <!-- Carousel -->
+    <section class="carousel">
+    <button class="carousel-arrow carousel-prev">❮</button>
+    <button class="carousel-arrow carousel-next">❯</button>
+    
+    <div class="carousel-slide active">
+     <!-- <img src="images/banner_3.png" alt="Construction site" class="carousel-image">-->
+     <div class="carousel-content">
+       <img src="images/crystallinePowder111.jpg" alt="Construction site" class="carousel-image">
+      <div class="carousel-content">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <h3 class="carousel-title1">SGX Crystalline</h2>
+          <p class="carousel-description1">High-strength development with non-shrink performance for durable construction</p>
+        </div>
+      </div>
+      </div>
+    </div>
+    
+    <div class="carousel-slide">
+     <!-- <img src="images/banner_4.png" alt="Construction materials" class="carousel-image">-->
+      <img src="images/grout45.jpg" alt="Construction materials" class="carousel-image">
+      <div class="carousel-content">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 class="carousel-title1">SGX Grout</h2>
+          <p class="carousel-description1">Superior flowability and low permeability for perfect <br /> applications</p>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-slide">
+      <img src="images/microsilica.png" alt="Quality control" class="carousel-image">
+      <div class="carousel-content1">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 class="carousel-title">Quality Assurance</h2>
+          <p class="carousel-description">ISO certified manufacturing with rigorous quality control</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="carousel-nav"></div>
+  </section>
+    <!-- Hero -->
+    <section class="hero-bg text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 lg:py-5 grid grid-cols-1 lg:grid-cols-1 gap-4 items-center">
+      <div>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight">Premium Construction Materials<br class="hidden sm:inline"> for Every Project</h1>
+        <p class="mt-6 text-lg text-orange-100 max-w-xl">We manufacture and supply high-quality construction materials engineered for strength, durability, and reliability. From foundations to finishing, trust our products for your construction needs.</p>
+
+        <div class="mt-8 flex gap-4">
+          <a href="#products" class="bg-white text-orange-700 px-5 py-3 rounded-md font-semibold shadow">View Products</a>
+          <a href="#contact" class="border border-white px-5 py-3 rounded-md">Request Quote</a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-3 text-sm opacity-90">
+          <div class="bg-white/10 p-3 rounded">
+            <div class="font-semibold">Quality</div>
+            <div class="text-xs">ISO Certified</div>
+          </div>
+          <div class="bg-white/10 p-3 rounded">
+            <div class="font-semibold">Experience</div>
+            <div class="text-xs">Industry Leaders</div>
+          </div>
+          <div class="bg-white/10 p-3 rounded">
+            <div class="font-semibold">Support</div>
+            <div class="text-xs">24/7 Available</div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+    <!-- Latest Products -->
+    <section id="latest-products" class="relative max-w-7xl mx-auto px-6 lg:px-8 py-28 bg-gradient-to-b from-white to-gray-100">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold mb-4">Latest Products</h2>
+      <p class="text-gray-600 max-w-3xl mx-auto">We have employed 50 adroit professionals who are as passionate about delivering the best to our clients as we are and have ensured that we keep setting new benchmarks in the industry on a regular basis.</p>
+    </div>
+
+    <div class="relative px-12">
+      <div class="overflow-hidden">
+        <div class="product-grid flex transition-transform duration-500 ease-in-out">
+
+
+     
+             <!-- Microsilica Product -->
+            <div class="w-full lg:w-1/4 md:w-1/2 flex-shrink-0 px-3 product-card">
+      <div class="bg-white rounded-lg shadow-md overflow-hidden">
+  <div class="image-wrapper relative overflow-hidden">
+       <!--   <img src="images/crystalline_bag.jpg" alt="Crystalline Bag" class="w-full h-full object-cover bg-gray-100" />-->
+        <img src="images/sgx_microsilica_1.png" alt="Crystalline Bag" class="product-image w-full h-auto object-cover transition-all duration-500"  />
+        </div>
+        <div class="p-4">
+          <h3 class="text-lg font-semibold mb-4 text-center">SGX Microsilica Product</h3>
+
+          <!-- Always-visible info text -->
+          <!--p class="text-xs text-gray-600 text-center mb-4">             -->
+                  <p class="mt-2 text-xs  text-gray-600  text-center">
+            High-Performance Mineral-Based Pozzolanic Admixture
+                <br />  <br /> <br />
+          </p>
+
+          <!-- CTA Button -->
+          <div class="text-center">
+            <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg inline-flex items-center space-x-2 text-sm">
+              <span>SEND INQUIRY</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+   
+        <!-- Crystalline Bag -->
+        <div class="w-full lg:w-1/4 md:w-1/2 flex-shrink-0 px-3 product-card">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="image-wrapper relative overflow-hidden">      
+              <img src="images/sgx_crystalline_powder433.png" alt="Crystalline Bag" class="product-image w-full h-full object-cover transition-all duration-500" />
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold mb-4 text-center">SGX Crystalline Powder</h3>
+                           <!-- Hidden Info Text -->
+              <!--    <p id="info-text1" class="mt-4 text-sm text-gray-700  text-center">-->
+                <p class="text-xs text-gray-600 text-center mb-4">                             
+                    Integral Waterproofing and Durability Enhancer for Concrete
+                    <br /><br />   
+                  </p>
+              <div class="text-center">
+                <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg inline-flex items-center space-x-2 text-sm">
+                  <span>SEND INQUIRY</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+                  
+              </div>
+                 
+            </div>
+          </div>
+        </div>
+          
+          <!-- Grout Bag -->
+        <div class="w-full lg:w-1/4 md:w-1/2 flex-shrink-0 px-3 product-card">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden">
+               <div class="image-wrapper relative overflow-hidden">      
+              <img src="images/sgx_Grout.png"  alt="Grout Bag" class="product-image w-full h-full object-cover btransition-all duration-500" />
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold mb-4 text-center">SGX Grout</h3>
+                <p class="text-xs text-gray-600 text-center mb-4">
+                     Advanced Grouting System for Structural Repairs in Tunnels, Buildings, and Infrastructure
+                  </p>
+              <div class="text-center">
+                <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg inline-flex items-center space-x-2 text-sm">
+                  <span>SEND INQUIRY</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              
+              </div>
+            
+              
+            </div>
+          </div>
+        </div>
+        <!-- SGX Soil Stabilizer  -->
+        <div class="w-full lg:w-1/4 md:w-1/2 flex-shrink-0 px-3 product-card">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden">
+               <div class="image-wrapper relative overflow-hidden">      
+             <img src="images/sgx_soil_stab.png"  alt="Natural Gypsum" class="product-image w-full h-full object-cover transition-all duration-500"/>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold mb-4 text-center">SGX Soil Stabilizer </h3>
+                <p class="text-xs text-gray-600 text-center mb-4">
+                High-Performance Powder Additive for Geotechnical Soil Improvement and Sub grade Stabilization.
+                  </p>
+              <div class="text-center">
+                <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg inline-flex items-center space-x-2 text-sm">
+                  <span>SEND INQUIRY</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+            
+              </div>
+            
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- SGX Fine Plaster -->
+        <div class="w-full lg:w-1/4 md:w-1/2 flex-shrink-0 px-3 product-card">
+          <div class="bg-white rounded-lg shadow-md overflow-hidden">
+              <div class="image-wrapper relative overflow-hidden">      
+           <img src="images/sgx_fine_plaster.png" alt="Micropozz Classified Fly Ash" class="product-image w-full h-full object-cover transition-all duration-500">
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-semibold mb-4 text-center">SGX Fine Plaster</h3>
+              <p class="text-xs text-gray-600 text-center mb-4">
+               Premium Ready-Mix Plaster for Smooth, Crack-Free Internal and External Wall Finishing
+                  </p>
+              <div class="text-center">
+                <button class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-2 rounded-lg inline-flex items-center space-x-2 text-sm">
+                  <span>SEND INQUIRY</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+        
+              </div>
+               
+              
+            </div>
+          </div>
+        </div>
+  
+        
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+<!--      <button class="latest-products-prev absolute top-1/2 left-0 transform -translate-y-1/2 bg-teal-500 hover:bg-teal-600 text-white p-2.5 rounded shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button class="latest-products-next absolute top-1/2 right-0 transform -translate-y-1/2 bg-teal-500 hover:bg-teal-600 text-white p-2.5 rounded shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>-->
+        <button class="latest-products-prev absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md">
+    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+  <button class="latest-products-next absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow-md">
+    <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+    </div>
+  </section>
+    <!-- Key Customers -->
+    <section class="bg-slate-900 py-16 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-white mb-4">Key Customers</h2>
+        <p class="text-gray-400 max-w-3xl mx-auto">Trusted by leading construction and infrastructure companies across India</p>
+      </div>
+      
+      <div class="relative">
+        <div class="flex animate-marquee space-x-16">
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Larsen_%26_Toubro_logo.svg" 
+                 alt="L&T" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg" 
+                 alt="Tata" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/GMR_Group_logo.svg" 
+                 alt="GMR" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Shapoorji_Pallonji_Group_logo.svg" 
+                 alt="Shapoorji Pallonji" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/HCC_logo.svg" 
+                 alt="HCC" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Reliance_Infrastructure_logo.svg" 
+                 alt="Reliance Infra" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="flex animate-marquee2 space-x-16 absolute top-0">
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Larsen_%26_Toubro_logo.svg" 
+                 alt="L&T" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Tata_logo.svg" 
+                 alt="Tata" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/GMR_Group_logo.svg" 
+                 alt="GMR" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/52/Shapoorji_Pallonji_Group_logo.svg" 
+                 alt="Shapoorji Pallonji" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/HCC_logo.svg" 
+                 alt="HCC" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+          <div class="flex-shrink-0 w-48 h-24 bg-white/5 rounded-lg p-4 hover:bg-white/10 transition-colors">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Reliance_Infrastructure_logo.svg" 
+                 alt="Reliance Infra" class="h-full w-full object-contain filter brightness-0 invert">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Quality Section -->
+    <section id="quality" class="py-16 bg-gradient-to-b from-slate-800 to-slate-900">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-white mb-4">Quality Assurance</h2>
+        <p class="text-gray-400 max-w-3xl mx-auto">Our commitment to quality is reflected in our state-of-the-art testing facilities and ISO certifications</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Testing Lab -->
+        <div class="bg-white/5 rounded-lg p-6 hover:bg-white/10 transition-all">
+          <div class="text-teal-400 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Advanced Testing Labs</h3>
+          <p class="text-gray-400">Equipped with modern testing equipment for comprehensive material analysis and quality control</p>
+        </div>
+
+        <!-- ISO Certification -->
+        <div class="bg-white/5 rounded-lg p-6 hover:bg-white/10 transition-all">
+          <div class="text-teal-400 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">ISO Certified</h3>
+          <p class="text-gray-400">ISO 9001:2015 certified for quality management systems, ensuring consistent product quality</p>
+        </div>
+
+        <!-- Quality Control -->
+        <div class="bg-white/5 rounded-lg p-6 hover:bg-white/10 transition-all">
+          <div class="text-teal-400 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-white mb-3">Rigorous Quality Control</h3>
+          <p class="text-gray-400">Multi-stage quality checks throughout the production process to maintain high standards</p>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="#contact" class="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg transition-colors">
+          <span>Request Quality Certificates</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+    <!-- Stats Counter -->
+    <section class="py-16 bg-orange-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <div class="text-3xl font-bold text-gray-900">
+            <span class="counter" data-target="150">0</span>+
+          </div>
+          <div class="mt-2 text-gray-600">Projects Completed</div>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <div class="text-3xl font-bold text-gray-900">
+            <span class="counter" data-target="500000">0</span>
+          </div>
+          <div class="mt-2 text-gray-600">MT Production</div>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <div class="text-3xl font-bold text-gray-900">
+            <span class="counter" data-target="25">0</span>+
+          </div>
+          <div class="mt-2 text-gray-600">Technical Staff</div>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <div class="text-3xl font-bold text-gray-900">
+            <span class="counter" data-target="5">0</span>
+          </div>
+          <div class="mt-2 text-gray-600">Quality Labs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Manufacturing -->
+    <section id="manufacturing" class="bg-white border-t py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold">State-of-the-Art Manufacturing</h2>
+        <p class="mt-2 text-gray-600">Our modern facilities ensure consistent quality and timely production.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-semibold">Production Capacity</h3>
+          <div class="mt-4 space-y-4">
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Cement Production</div>
+              <div class="text-sm text-gray-600">500,000 MT/year</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Ready-Mix Concrete</div>
+              <div class="text-sm text-gray-600">200,000 m³/year</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Aggregates</div>
+              <div class="text-sm text-gray-600">1,000,000 MT/year</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold">Quality Control</h3>
+          <div class="mt-4 space-y-4">
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Testing Laboratory</div>
+              <div class="text-sm text-gray-600">ISO/IEC 17025 certified</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Quality Management</div>
+              <div class="text-sm text-gray-600">ISO 9001:2015 certified</div>
+            </div>
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="font-medium">Environmental Management</div>
+              <div class="text-sm text-gray-600">ISO 14001:2015 certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+    <!-- Gallery -->
+    <section id="gallery" class="py-16 max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold">Project Gallery</h2>
+      <p class="mt-2 text-gray-600">Our materials in action - from residential to infrastructure projects.</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <img src="images/JLL_Mumbai_Aleta%20Residences_9677_EXT_1.jpg" alt="Project 1" class="aspect-video object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow">
+      <img src="images/Samriddhi.jpg" alt="Project 2" class="aspect-video object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow">
+      <img src="images/infrastructure.jpg" alt="Project 3" class="aspect-video object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow">
+    </div>
+  </section>
+    <!-- Contact Form -->
+    <section id="contact" style="background-color: var(--bg-color)" class="py-16">
+    <div class="max-w-4xl mx-auto px-6 lg:px-8 bg-white rounded-lg shadow p-8">
+      <h3 class="text-2xl font-bold">Request A Quote</h3>
+      <p class="mt-2 text-sm text-gray-600">Tell us your requirements - we'll provide a detailed quote within 24 hours.</p>
+
+      <form class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" onsubmit="handleSubmit(event)">
+        <input required name="name" placeholder="Full name" class="form-input border p-3 rounded" />
+        <input required name="company" placeholder="Company name" class="form-input border p-3 rounded" />
+        <input required name="email" type="email" placeholder="Email address" class="form-input border p-3 rounded" />
+        <input name="phone" placeholder="Phone number" class="form-input border p-3 rounded" />
+        <select name="product" class="form-input border p-3 rounded">
+          <option value="">Select product</option>
+          <option value="cement">Cement</option>
+          <option value="concrete">Ready-Mix Concrete</option>
+          <option value="aggregates">Aggregates</option>
+        </select>
+        <input name="quantity" placeholder="Quantity required" class="form-input border p-3 rounded" />
+
+        <textarea name="message" rows="4" class="form-input md:col-span-2 border p-3 rounded" 
+          placeholder="Project details, delivery location, timeline, etc."></textarea>
+
+        <div class="md:col-span-2 flex items-center justify-between">
+          <div class="text-sm text-gray-600">* Required fields</div>
+          <button type="submit" style="background-color: var(--primary-color)" class="text-white px-6 py-3 rounded font-medium">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </section>
+    <!-- Footer -->
+    <footer style="background-color: var(--footer-bg)" class="border-t mt-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid md:grid-cols-3 gap-6">
+      <div>
+        <div class="font-semibold">Construction Materials</div>
+        <div class="text-sm text-gray-600 mt-2">Leading manufacturer of premium construction materials. Quality and reliability since [YEAR].</div>
+      </div>
+
+      <div>
+        <div class="font-semibold">Quick Links</div>
+        <ul class="mt-2 text-sm text-gray-600 space-y-1">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#manufacturing">Manufacturing</a></li>
+          <li><a href="#quality">Quality</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-semibold">Contact Us</div>
+        <div class="mt-2 text-sm text-gray-600">
+          [401,4th Floor Unique Tower, Off S.V. Road, Goregaon West, Mumbai -400062]<br/>
+          Email: info@sgminerals.com<br/>
+          Phone: +91 XXXXX XXXXX<br />
+          Website: www.sgxminerals.com
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs text-gray-500 py-4">&copy; SGX Mineral Private Ltd. All rights reserved.</div>
+  </footer>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher" aria-label="Theme switcher">
+        <div class="flex gap-2">
+            <button onclick="setTheme('default')" class="color-option active bg-[#0ea5a3]" title="Default theme"
+                data-theme="default">
+            </button>
+            <button onclick="setTheme('blue')" class="color-option bg-[#2563eb]" title="Blue theme"
+                data-theme="blue">
+            </button>
+            <button onclick="setTheme('green')" class="color-option bg-[#059669]" title="Green theme"
+                data-theme="green">
+            </button>
+            <button onclick="setTheme('purple')" class="color-option bg-[#7c3aed]" title="Purple theme"
+                data-theme="purple">
+            </button>
+            <button onclick="setTheme('orange')" class="color-option bg-[#ea580c]" title="Orange theme"
+                data-theme="orange">
+            </button>
+        </div>
+    </div>
+    <!-- Scripts -->
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
